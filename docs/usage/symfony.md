@@ -1,3 +1,5 @@
+[Docs](../README.md) › [Usage](../usage.md) › Symfony
+
 # Symfony
 
 db-sync-tool can automatically detect database credentials from [Symfony](https://symfony.com/) applications (>= v2.8).
@@ -13,7 +15,7 @@ See the [Doctrine documentation](https://symfony.com/doc/current/doctrine.html) 
 
 ## Command Line
 
-Example for [receiver mode](/reference/sync-modes#receiver):
+Example for [receiver mode](../reference/sync-modes.md#receiver):
 
 ```bash
 db_sync_tool \
@@ -73,8 +75,3 @@ ignore_table:
   - sessions
   - messenger_messages
 ```
-
-## Next Steps
-
-- [Configuration Reference](/configuration/reference) - All configuration options
-- [Sync Modes](/reference/sync-modes) - Different synchronization modes

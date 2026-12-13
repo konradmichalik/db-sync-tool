@@ -23,7 +23,7 @@ A major release focused on **security hardening**, **performance improvements**,
 | rsync is default transfer | Falls back to SFTP automatically |
 | SSH host key verification | Run `ssh-keyscan -H host >> ~/.ssh/known_hosts` |
 
-See the [Upgrade Guide](https://konradmichalik.github.io/db-sync-tool/getting-started/upgrade-v3) for detailed migration steps.
+See the [Upgrade Guide](https://konradmichalik.github.io/db-sync-tool/migration) for detailed migration steps.
 
 ## New Features
 

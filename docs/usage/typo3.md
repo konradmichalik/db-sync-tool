@@ -1,3 +1,5 @@
+[Docs](../README.md) › [Usage](../usage.md) › TYPO3
+
 # TYPO3
 
 db-sync-tool can automatically detect database credentials from [TYPO3](https://typo3.org/) applications (>= v7.6).
@@ -16,6 +18,7 @@ The tool supports the following configuration file formats:
 
 ::: tip TYPO3 v13 Changes
 In TYPO3 v13, configuration files were relocated:
+
 - `typo3conf/LocalConfiguration.php` → `config/system/settings.php` (Composer) or `typo3conf/system/settings.php` (Classic)
 - `typo3conf/AdditionalConfiguration.php` → `config/system/additional.php` (Composer) or `typo3conf/system/additional.php` (Classic)
 
@@ -26,7 +29,7 @@ See the [TYPO3 documentation](https://docs.typo3.org/m/typo3/reference-coreapi/m
 
 ## Command Line
 
-Example for [receiver mode](/reference/sync-modes#receiver):
+Example for [receiver mode](../reference/sync-modes.md#receiver):
 
 ```bash
 db_sync_tool \
@@ -131,8 +134,3 @@ ignore_table:
   - be_sessions
   - fe_sessions
 ```
-
-## Next Steps
-
-- [Configuration Reference](/configuration/reference) - All configuration options
-- [Advanced Options](/configuration/advanced) - Scripts, logging, cleanup

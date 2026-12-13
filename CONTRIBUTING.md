@@ -2,87 +2,61 @@
 
 Thank you for your interest in contributing to db-sync-tool!
 
-## 🛠️ Setup
+## Requirements
+
+- Python 3.10 or higher
+- Docker, for the integration tests
+- Node.js, for the documentation
+
+## Preparation
 
 ```bash
-# Clone the repository
 git clone https://github.com/konradmichalik/db-sync-tool.git
 cd db-sync-tool
-
-# Install dependencies
 pip install -r requirements.txt
 pip install -e .
 ```
 
-**Requirements:** Python 3.10+, Docker (for integration tests), Node.js (for docs)
-
-## ✅ Code Quality
+## Run linters
 
 ```bash
-# Linting
-pipx run ruff check db_sync_tool/
-pipx run ruff check db_sync_tool/ --fix
+pipx run ruff check .
+pipx run ruff check . --fix
+```
 
-# Type checking
+## Run static code analysis
+
+```bash
 pipx run mypy db_sync_tool/
 ```
 
-## 🧪 Testing
+## Run tests
 
 ```bash
-# Unit tests (fast, no Docker)
-./tests/run-unit-tests.sh
-
-# Integration tests (requires Docker)
-./tests/run-integration-tests.sh
-
-# With coverage
-./tests/run-unit-tests.sh --cov
+./tests/run-unit-tests.sh          # unit tests, fast, no Docker
+./tests/run-integration-tests.sh   # integration tests, requires Docker
+./tests/run-unit-tests.sh --cov    # with coverage
 ```
 
-## 📕 Documentation
+## Build the documentation
 
-Documentation is built with [VitePress](https://vitepress.dev/) and deployed to GitHub Pages.
+The documentation in `docs/` is built with [VitePress](https://vitepress.dev/) and deployed to GitHub Pages when a push to `main` changes `docs/`, `package.json` or the deploy workflow.
 
 ```bash
-# Install dependencies
 npm install
-
-# Start local dev server
-npm run docs:dev
-
-# Build for production
-npm run docs:build
+npm run docs:dev     # local dev server
+npm run docs:build   # production build
 ```
 
-Edit files in `docs/`:
-- `getting-started/` - Installation, quickstart, framework guides
-- `configuration/` - Config options, auto-discovery, authentication
-- `reference/` - Sync modes, CLI reference
-- `development/` - Testing, release guide
+Pages follow the chapter catalog indexed in [docs/README.md](docs/README.md); the sidebar lives in `docs/.vitepress/config.ts`. Pages under `docs/development/` stay on GitHub and are not published.
 
-## 🔀 Pull Request Process
+| Guide | What's inside |
+|-------|---------------|
+| [Testing](docs/development/testing.md) | Test options, structure, Docker architecture, writing tests |
+| [Release](docs/development/release.md) | Quick and manual release, verification, version numbering |
 
-1. Create a branch from `main`
-2. Make changes following existing code style
-3. Run linting and tests
-4. Commit with [Conventional Commits](https://www.conventionalcommits.org/):
-   - `feat:` New feature
-   - `fix:` Bug fix
-   - `docs:` Documentation
-   - `test:` Tests
-   - `refactor:` Refactoring
-5. Push and open a PR
+## Submit a pull request
 
-## 🤖 CI/CD
+Create a branch from `main`, follow the existing code style and run linters and tests before you push. Commit with [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `test:`, `refactor:`). Update the matching page in [docs/](docs/README.md) in the same pull request when a change affects an option, a sync mode or a framework.
 
-All PRs are checked by GitHub Actions:
-- Unit tests (Python 3.10-3.13)
-- Integration tests (Docker)
-- Linting (ruff)
-- Type checking (mypy)
-- Docs build (VitePress)
-
-## ❓ Questions?
-
-Open an [issue](https://github.com/konradmichalik/db-sync-tool/issues) on GitHub.
+GitHub Actions checks every pull request: unit and integration tests on Python 3.10 to 3.14, `ruff check` and mypy; `ruff format --check` runs too but does not block. The documentation check runs `check-docs` and markdownlint over every Markdown file. Questions go into an [issue](https://github.com/konradmichalik/db-sync-tool/issues).
