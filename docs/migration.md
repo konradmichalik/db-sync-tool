@@ -182,7 +182,7 @@ Searches for configs in:
 - `db-sync.yaml` / `db-sync.json`
 - `.db-sync.yaml` / `.db-sync.json`
 
-See [Auto-Discovery](/configuration/auto-discovery) for details.
+See [Auto-Discovery](configuration/auto-discovery.md) for details.
 
 ## Migration Checklist
 
@@ -216,4 +216,4 @@ pip3 install --upgrade db-sync-tool-kmi
 ## Getting Help
 
 - [GitHub Issues](https://github.com/konradmichalik/db-sync-tool/issues)
-- [Documentation](/)
+- [Documentation](README.md)

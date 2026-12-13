@@ -8,17 +8,17 @@ db-sync-tool is a Python CLI tool for synchronizing MySQL/MariaDB databases betw
   - MySQL (>= 5.5)
   - MariaDB (>= 10.0)
 - **Proxy mode** between two remote systems
-- Several [synchronization modes](/reference/sync-modes)
+- Several [synchronization modes](reference/sync-modes.md)
 - **Automatic database credential extraction** using supported frameworks:
-  - [TYPO3](/getting-started/typo3) (>= v7.6)
-  - [Symfony](/getting-started/symfony) (>= v2.8)
-  - [Drupal](/getting-started/drupal) (>= v8.0)
-  - [WordPress](/getting-started/wordpress) (>= v5.0)
-  - [Laravel](/getting-started/laravel) (>= v4.0)
+  - [TYPO3](usage/typo3.md) (>= v7.6)
+  - [Symfony](usage/symfony.md) (>= v2.8)
+  - [Drupal](usage/drupal.md) (>= v8.0)
+  - [WordPress](usage/wordpress.md) (>= v5.0)
+  - [Laravel](usage/laravel.md) (>= v4.0)
 - Easy dump creation (database backup)
 - **Cleanup** feature for backups
 - Extended **logging** capabilities
-- Many more possibilities for [customization](/configuration/)
+- Many more possibilities for [customization](configuration.md)
 
 ## Requirements
 
@@ -37,6 +37,6 @@ db-sync-tool is a Python CLI tool for synchronizing MySQL/MariaDB databases betw
 
 ## Next Steps
 
-- [Installation](/getting-started/installation) - Get db-sync-tool installed
-- [Quick Start](/getting-started/quickstart) - Your first database sync
-- [Framework Guides](/getting-started/typo3) - Framework-specific setup
+- [Installation](https://github.com/konradmichalik/db-sync-tool#-installation) - Get db-sync-tool installed
+- [Quick Start](usage.md) - Your first database sync
+- [Framework Guides](usage/typo3.md) - Framework-specific setup

@@ -6,9 +6,9 @@ db-sync-tool can be configured via command line arguments or configuration files
 
 | Method | Best For |
 |--------|----------|
-| [Auto-Discovery](/configuration/auto-discovery) | Quick, repeated syncs with predefined hosts |
-| [Config Files](/configuration/reference) | Complex setups, CI/CD pipelines |
-| [CLI Arguments](/reference/cli) | One-off syncs, scripting |
+| [Auto-Discovery](configuration/auto-discovery.md) | Quick, repeated syncs with predefined hosts |
+| [Config Files](configuration/config-file.md) | Complex setups, CI/CD pipelines |
+| [CLI Arguments](reference/cli.md) | One-off syncs, scripting |
 
 ## Quick Example
 
@@ -100,6 +100,6 @@ truncate_table:
 
 ## Next Steps
 
-- [Auto-Discovery](/configuration/auto-discovery) - Set up quick syncs
-- [Full Reference](/configuration/reference) - All configuration options
-- [Authentication](/configuration/authentication) - SSH keys and passwords
+- [Auto-Discovery](configuration/auto-discovery.md) - Set up quick syncs
+- [Full Reference](configuration/config-file.md) - All configuration options
+- [Authentication](configuration/authentication.md) - SSH keys and passwords

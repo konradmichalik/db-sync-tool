@@ -22,7 +22,7 @@ Get a database dump from a remote system (origin) to your local system (target).
 
 **This is the default and most common mode.**
 
-![Sync mode receiver](/images/sm-receiver.png)
+![Sync mode receiver](../images/sm-receiver.png)
 
 ### Configuration
 
@@ -45,7 +45,7 @@ target:
 
 Send a database dump from your local system (origin) to a remote system (target).
 
-![Sync mode sender](/images/sm-sender.png)
+![Sync mode sender](../images/sm-sender.png)
 
 ### Configuration
 
@@ -72,7 +72,7 @@ Be careful when sending to remote systems. Consider using `protect: true` on pro
 
 Transfer a database between two remote systems using your local machine as a proxy.
 
-![Sync mode proxy](/images/sm-proxy.png)
+![Sync mode proxy](../images/sm-proxy.png)
 
 This mode is useful when origin and target cannot connect directly (e.g., due to security restrictions).
 
@@ -106,7 +106,7 @@ target:
 
 Create a database dump on your local system without transfer or import.
 
-![Sync mode dump local](/images/sm-dump-local.png)
+![Sync mode dump local](../images/sm-dump-local.png)
 
 ### Configuration
 
@@ -126,7 +126,7 @@ origin:
 
 Create a database dump on a remote system without transfer or import.
 
-![Sync mode dump remote](/images/sm-dump-remote.png)
+![Sync mode dump remote](../images/sm-dump-remote.png)
 
 ### Configuration
 
@@ -196,7 +196,7 @@ db_sync_tool -f config.yaml -i /remote/path/to/dump.sql
 
 Sync a database between two different local paths/databases.
 
-![Sync mode sync local](/images/sm-sync-local.png)
+![Sync mode sync local](../images/sm-sync-local.png)
 
 ### Configuration
 
@@ -217,7 +217,7 @@ target:
 
 Sync a database between two paths on the same remote system.
 
-![Sync mode sync remote](/images/sm-sync-remote.png)
+![Sync mode sync remote](../images/sm-sync-remote.png)
 
 ### Configuration
 

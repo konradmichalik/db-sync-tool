@@ -10,7 +10,7 @@ See the [WordPress documentation](https://wordpress.org/support/article/editing-
 
 ## Command Line
 
-Example for [receiver mode](/reference/sync-modes#receiver):
+Example for [receiver mode](../reference/sync-modes.md#receiver):
 
 ```bash
 db_sync_tool \
@@ -63,5 +63,5 @@ define( 'DB_HOST', 'localhost' );
 
 ## Next Steps
 
-- [Configuration Reference](/configuration/reference) - All configuration options
-- [Sync Modes](/reference/sync-modes) - Different synchronization modes
+- [Configuration Reference](../configuration/config-file.md) - All configuration options
+- [Sync Modes](../reference/sync-modes.md) - Different synchronization modes

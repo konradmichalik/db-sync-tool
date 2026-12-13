@@ -26,7 +26,7 @@ See the [TYPO3 documentation](https://docs.typo3.org/m/typo3/reference-coreapi/m
 
 ## Command Line
 
-Example for [receiver mode](/reference/sync-modes#receiver):
+Example for [receiver mode](../reference/sync-modes.md#receiver):
 
 ```bash
 db_sync_tool \
@@ -134,5 +134,5 @@ ignore_table:
 
 ## Next Steps
 
-- [Configuration Reference](/configuration/reference) - All configuration options
-- [Advanced Options](/configuration/advanced) - Scripts, logging, cleanup
+- [Configuration Reference](../configuration/config-file.md) - All configuration options
+- [Advanced Options](../configuration/advanced.md) - Scripts, logging, cleanup

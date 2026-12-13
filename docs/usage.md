@@ -4,7 +4,7 @@ This guide shows how to sync databases without using automatic credential detect
 
 ## Command Line
 
-Most sync features can be declared via command line arguments. Here's an example for [receiver mode](/reference/sync-modes#receiver):
+Most sync features can be declared via command line arguments. Here's an example for [receiver mode](reference/sync-modes.md#receiver):
 
 ```bash
 db_sync_tool \
@@ -77,7 +77,7 @@ db_sync_tool -f config.json
 
 ## Auto-Discovery
 
-For faster workflows, use [auto-discovery configuration](/configuration/auto-discovery):
+For faster workflows, use [auto-discovery configuration](configuration/auto-discovery.md):
 
 ```bash
 # Define hosts in ~/.db-sync-tool/hosts.yaml
@@ -94,10 +94,10 @@ db_sync_tool production local
 | `--dry-run` | `-dr` | Test without making changes |
 | `--yes` | `-y` | Skip confirmation prompts |
 
-See [CLI Reference](/reference/cli) for all options.
+See [CLI Reference](reference/cli.md) for all options.
 
 ## Next Steps
 
-- [TYPO3 Guide](/getting-started/typo3) - Sync TYPO3 databases
-- [Configuration](/configuration/) - Full configuration options
-- [Sync Modes](/reference/sync-modes) - Learn about different sync modes
+- [TYPO3 Guide](usage/typo3.md) - Sync TYPO3 databases
+- [Configuration](configuration.md) - Full configuration options
+- [Sync Modes](reference/sync-modes.md) - Learn about different sync modes

@@ -54,9 +54,9 @@ db_sync_tool production local
 
 | Framework | Version | Config File |
 |-----------|---------|-------------|
-| [TYPO3](/getting-started/typo3) | 7.6 - 11.x | `LocalConfiguration.php` or `.env` |
-| [TYPO3](/getting-started/typo3) | >= 12 | `settings.php` or `.env` |
-| [Symfony](/getting-started/symfony) | >= 2.8 | `.env` or `parameters.yml` |
-| [Drupal](/getting-started/drupal) | >= 8.0 | `settings.php` (via drush) |
-| [WordPress](/getting-started/wordpress) | >= 5.0 | `wp-config.php` |
-| [Laravel](/getting-started/laravel) | >= 4.0 | `.env` |
+| [TYPO3](usage/typo3.md) | 7.6 - 11.x | `LocalConfiguration.php` or `.env` |
+| [TYPO3](usage/typo3.md) | >= 12 | `settings.php` or `.env` |
+| [Symfony](usage/symfony.md) | >= 2.8 | `.env` or `parameters.yml` |
+| [Drupal](usage/drupal.md) | >= 8.0 | `settings.php` (via drush) |
+| [WordPress](usage/wordpress.md) | >= 5.0 | `wp-config.php` |
+| [Laravel](usage/laravel.md) | >= 4.0 | `.env` |

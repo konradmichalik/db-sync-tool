@@ -29,20 +29,41 @@ A Python CLI to synchronize MySQL/MariaDB databases between systems with automat
 * Host protection to prevent accidental overwrites
 * Optimized transfers with gzip compression and rsync
 
-## 🚀 Getting Started
+## 🔥 Installation
+
+### Requirements
+
+- Python 3.10 or higher
+- SSH access to remote systems (if syncing remotely)
+- MySQL or MariaDB client installed
+
+### pip
 
 ```bash
-# Install via pip
 pip install db-sync-tool-kmi
+```
 
+Install from [PyPI](https://pypi.org/project/db-sync-tool-kmi/), then check with `db_sync_tool --version`.
+
+### Composer
+
+For PHP framework projects, install via [Packagist](https://packagist.org/packages/kmi/db-sync-tool) and add the Python dependencies:
+
+```bash
+composer require kmi/db-sync-tool
+pip install -e vendor/kmi/db-sync-tool/
+python3 vendor/kmi/db-sync-tool/db_sync_tool
+```
+
+## 🚀 Quick start
+
+```bash
 # Sync using auto-discovery
 db_sync_tool production local
 
 # Or use a config file
 db_sync_tool -f config.yaml
 ```
-
-Find more [installation methods](https://konradmichalik.github.io/db-sync-tool/getting-started/installation) in the documentation.
 
 ## 📕 Documentation
 
