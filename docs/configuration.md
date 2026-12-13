@@ -1,8 +1,15 @@
 # Configuration
 
-db-sync-tool can be configured via command line arguments or configuration files (YAML or JSON).
+Every setting of db-sync-tool, given as command line arguments or in configuration files (YAML or JSON).
 
-## Configuration Methods
+| Page | What's inside |
+|------|---------------|
+| [Auto-discovery](configuration/auto-discovery.md) | Global hosts, project configs, lookup order, merging, protected hosts, interactive mode |
+| [Config file reference](configuration/config-file.md) | The full configuration file, common configurations, table filtering, file formats |
+| [Authentication](configuration/authentication.md) | SSH agent, SSH key, password, jump hosts, host key verification |
+| [Advanced options](configuration/advanced.md) | Scripts, logging, dump directory, cleanup, linked and protected hosts, jump host, console commands |
+
+## Configuration methods
 
 | Method | Best For |
 |--------|----------|
@@ -97,9 +104,3 @@ Clear tables before import:
 truncate_table:
   - user_sessions
 ```
-
-## Next Steps
-
-- [Auto-Discovery](configuration/auto-discovery.md) - Set up quick syncs
-- [Full Reference](configuration/config-file.md) - All configuration options
-- [Authentication](configuration/authentication.md) - SSH keys and passwords

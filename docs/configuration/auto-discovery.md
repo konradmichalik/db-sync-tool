@@ -1,3 +1,5 @@
+[Docs](../README.md) › [Configuration](../configuration.md) › Auto-Discovery Configuration
+
 # Auto-Discovery Configuration
 
 The tool supports automatic configuration discovery for faster and more convenient workflows. Instead of always specifying `-f config.yaml`, you can organize your configurations for quick access.
@@ -7,10 +9,10 @@ The tool supports automatic configuration discovery for faster and more convenie
 When you run `db_sync_tool`, it searches for configuration in this order:
 
 1. **Explicit file** (`-f config.yaml`) - Uses that file directly
-2. **Project config by name** (`db_sync_tool prod`) - Loads `.db-sync-tool/prod.yaml`
-3. **Host references** (`db_sync_tool production local`) - Uses hosts from `~/.db-sync-tool/hosts.yaml`
-4. **Interactive selection** (no args) - Prompts user to select from available configs
-5. **Error** - If nothing found
+1. **Project config by name** (`db_sync_tool prod`) - Loads `.db-sync-tool/prod.yaml`
+1. **Host references** (`db_sync_tool production local`) - Uses hosts from `~/.db-sync-tool/hosts.yaml`
+1. **Interactive selection** (no args) - Prompts user to select from available configs
+1. **Error** - If nothing found
 
 ## Global Hosts
 
@@ -118,9 +120,9 @@ db_sync_tool
 Configurations are merged in this order (later values override earlier):
 
 1. **Global defaults** (`~/.db-sync-tool/defaults.yaml`)
-2. **Project defaults** (`.db-sync-tool/defaults.yaml`)
-3. **Project config** (`.db-sync-tool/[name].yaml`)
-4. **CLI arguments** (`--target-host`, etc.)
+1. **Project defaults** (`.db-sync-tool/defaults.yaml`)
+1. **Project config** (`.db-sync-tool/[name].yaml`)
+1. **CLI arguments** (`--target-host`, etc.)
 
 This allows you to define common settings once and override them per-project or per-sync.
 
@@ -137,31 +139,38 @@ production:
 ```
 
 When a protected host is used as a **target**, the tool will:
+
 1. Display a prominent warning
-2. Require explicit confirmation before proceeding
+1. Require explicit confirmation before proceeding
 
 ## Interactive Mode
 
-When running without arguments and configs are available, the tool provides an interactive selection:
+When running without arguments and configs are available, the tool lists them, asks for a selection, shows a sync preview and asks `Continue? [y/n] (n)`.
 
+<details>
+<summary>Example output: two project configs, the second one selected</summary>
+
+```text
+╭────────────────────────────────────────── db-sync-tool ──────────────────────────────────────────╮
+│ Project configs found:                                                                           │
+│ /private/tmp/claude-501/s/043284436562/scratchpad/dbsync-home/myproject/.db-sync-tool            │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+  [1] staging      staging (staging.example.com) → local (local)
+  [2] prod         production (prod.example.com) → local (local)
+
+Selection [1/2]: 2
+
+╭────────────────────────────────────────── Sync Preview ──────────────────────────────────────────╮
+│ production (prod.example.com) → local (local)                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+Continue? [y/n] (n):
 ```
-╭─ db-sync-tool ────────────────────────────────────────────╮
-│  Project configs found: .db-sync-tool/                    │
-╰───────────────────────────────────────────────────────────╯
 
-  [1] prod      production (prod.example.com) → local (local)
-  [2] staging   staging (staging.example.com) → local (local)
-
-Selection [1-2]: 1
-
-╭─ Sync Preview ────────────────────────────────────────────╮
-│  production (prod.example.com) → local (local)            │
-╰───────────────────────────────────────────────────────────╯
-
-Continue? [y/N]:
-```
+</details>
 
 Interactive mode is disabled when:
+
 - Running in CI environments (detected automatically)
 - Using `--quiet` or `--mute` flags
 - Output is not a TTY (e.g., piped to another command)

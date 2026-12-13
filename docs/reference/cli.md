@@ -1,3 +1,5 @@
+[Docs](../README.md) › [Reference](../reference.md) › CLI Reference
+
 # CLI Reference
 
 Complete command line reference for db-sync-tool.
@@ -129,8 +131,119 @@ db_sync_tool [OPTIONS] [ORIGIN] [TARGET]
 |--------|-------------|
 | `--install-completion` | Install shell completion for the current shell |
 | `--show-completion` | Show completion for the current shell |
-| `--version` | Show version and exit |
 | `--help` | Show help message and exit |
+
+<details>
+<summary>The complete db_sync_tool --help output</summary>
+
+```text
+
+ Usage: db_sync_tool [OPTIONS] [origin] [target]
+
+ Synchronize a database from origin to target system.
+
+ Examples:
+ db_sync_tool -f config.yaml
+ db_sync_tool production local -o hosts.yaml
+ db_sync_tool -f config.yaml -v -y
+
+╭─ Arguments ──────────────────────────────────────────────────────────────────────────────────────╮
+│   origin      <str>  Origin database defined in host file                                        │
+│   target      <str>  Target database defined in host file                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Options ────────────────────────────────────────────────────────────────────────────────────────╮
+│ --install-completion        <bool>  Install completion for the current shell.                    │
+│ --show-completion           <bool>  Show completion for the current shell, to copy it or         │
+│                                     customize the installation.                                  │
+│ --help                      <bool>  Show this message and exit.                                  │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Configuration ──────────────────────────────────────────────────────────────────────────────────╮
+│ --config-file  -f       <str>   Path to configuration file                                       │
+│ --host-file    -o       <str>   Using an additional hosts file for merging hosts information     │
+│ --log-file     -l       <str>   File path for creating an additional log file                    │
+│ --json-log     -jl      <bool>  Use JSON format for log file output (structured logging)         │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Output ─────────────────────────────────────────────────────────────────────────────────────────╮
+│ --verbose  -v      <int>                        Enable verbose output (-v) or debug output (-vv) │
+│                                                 [default: 0]                                     │
+│ --mute     -m      <bool>                       Mute console output                              │
+│ --quiet    -q      <bool>                       Suppress all output except errors (shorthand for │
+│                                                 --output=quiet)                                  │
+│ --output           <interactive|ci|json|quiet>  Output format [default: interactive]             │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Execution ──────────────────────────────────────────────────────────────────────────────────────╮
+│ --yes             -y        <bool>  Skip user confirmation for database import                   │
+│ --dry-run         -dr       <bool>  Testing process without running database export, transfer or │
+│                                     import                                                       │
+│ --reverse         -r        <bool>  Reverse origin and target hosts                              │
+│ --force-password  -fpw      <bool>  Force password user query                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Database Dump ──────────────────────────────────────────────────────────────────────────────────╮
+│ --import-file                   -i        <str>   Import database from a specific file dump      │
+│ --dump-name                     -dn       <str>   Set a specific dump file name (default is      │
+│                                                   "__")                                          │
+│ --keep-dump                     -kd       <str>   Skip target import and save dump file in the   │
+│                                                   given directory                                │
+│ --clear-database                -cd       <bool>  Drop all tables before importing to get a      │
+│                                                   clean database                                 │
+│ --tables                        -ta       <str>   Define specific tables to export, e.g.         │
+│                                                   --tables=table1,table2                         │
+│ --where                         -w        <str>   Additional where clause for mysql dump to sync │
+│                                                   only selected rows                             │
+│ --additional-mysqldump-options  -amo      <str>   Additional mysqldump options                   │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Framework ──────────────────────────────────────────────────────────────────────────────────────╮
+│ --type  -t      <str>  Define the framework type [TYPO3, Symfony, Drupal, WordPress, Laravel]    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Transfer ───────────────────────────────────────────────────────────────────────────────────────╮
+│ --use-rsync          -ur       <bool>  Use rsync as transfer method                              │
+│ --use-rsync-options  -uro      <str>   Additional rsync options                                  │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ File Transfer ──────────────────────────────────────────────────────────────────────────────────╮
+│ --with-files  -wf      <bool>  Enable file synchronization (requires 'files' section in config)  │
+│ --files-only  -fo      <bool>  Sync only files, skip database synchronization                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Target Client ──────────────────────────────────────────────────────────────────────────────────╮
+│ --target-path        -tp       <str>  File path to target database credential file               │
+│ --target-name        -tn       <str>  Providing a name for the target system                     │
+│ --target-host        -th       <str>  SSH host to target system                                  │
+│ --target-user        -tu       <str>  SSH user for target system                                 │
+│ --target-password    -tpw      <str>  SSH password for target system                             │
+│ --target-key         -tk       <str>  File path to SSH key for target system                     │
+│ --target-port        -tpo      <int>  SSH port for target system                                 │
+│ --target-dump-dir    -tdd      <str>  Directory path for database dump file on target system     │
+│ --target-keep-dumps  -tkd      <int>  Keep dump file count for target system                     │
+│ --target-after-dump  -tad      <str>  Additional dump file to insert after regular database      │
+│                                       import                                                     │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Target Client - Database ───────────────────────────────────────────────────────────────────────╮
+│ --target-db-name      -tdn       <str>  Database name for target system                          │
+│ --target-db-host      -tdh       <str>  Database host for target system                          │
+│ --target-db-user      -tdu       <str>  Database user for target system                          │
+│ --target-db-password  -tdpw      <str>  Database password for target system                      │
+│ --target-db-port      -tdpo      <int>  Database port for target system                          │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Origin Client ──────────────────────────────────────────────────────────────────────────────────╮
+│ --origin-path        -op       <str>  File path to origin database credential file               │
+│ --origin-name        -on       <str>  Providing a name for the origin system                     │
+│ --origin-host        -oh       <str>  SSH host to origin system                                  │
+│ --origin-user        -ou       <str>  SSH user for origin system                                 │
+│ --origin-password    -opw      <str>  SSH password for origin system                             │
+│ --origin-key         -ok       <str>  File path to SSH key for origin system                     │
+│ --origin-port        -opo      <int>  SSH port for origin system                                 │
+│ --origin-dump-dir    -odd      <str>  Directory path for database dump file on origin system     │
+│ --origin-keep-dumps  -okd      <int>  Keep dump file count for origin system                     │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Origin Client - Database ───────────────────────────────────────────────────────────────────────╮
+│ --origin-db-name      -odn       <str>  Database name for origin system                          │
+│ --origin-db-host      -odh       <str>  Database host for origin system                          │
+│ --origin-db-user      -odu       <str>  Database user for origin system                          │
+│ --origin-db-password  -odpw      <str>  Database password for origin system                      │
+│ --origin-db-port      -odpo      <int>  Database port for origin system                          │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+```
+
+</details>
 
 ## Examples
 

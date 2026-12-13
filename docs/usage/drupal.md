@@ -1,3 +1,5 @@
+[Docs](../README.md) › [Usage](../usage.md) › Drupal
+
 # Drupal
 
 db-sync-tool can automatically detect database credentials from [Drupal](https://www.drupal.org/) applications (>= v8.0).
@@ -69,8 +71,3 @@ ignore_table:
   - watchdog
   - flood
 ```
-
-## Next Steps
-
-- [Configuration Reference](../configuration/config-file.md) - All configuration options
-- [Sync Modes](../reference/sync-modes.md) - Different synchronization modes

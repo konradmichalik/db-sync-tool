@@ -1,3 +1,5 @@
+[Docs](../README.md) › [Usage](../usage.md) › WordPress
+
 # WordPress
 
 db-sync-tool can automatically detect database credentials from [WordPress](https://wordpress.org) applications (>= v5.0).
@@ -60,8 +62,3 @@ define( 'DB_USER', 'database_user' );
 define( 'DB_PASSWORD', 'database_password' );
 define( 'DB_HOST', 'localhost' );
 ```
-
-## Next Steps
-
-- [Configuration Reference](../configuration/config-file.md) - All configuration options
-- [Sync Modes](../reference/sync-modes.md) - Different synchronization modes

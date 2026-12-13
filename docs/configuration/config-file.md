@@ -1,8 +1,15 @@
+[Docs](../README.md) › [Configuration](../configuration.md) › Configuration Reference
+
 # Configuration Reference
 
 Complete reference for `config.yaml` (or `config.json`).
 
-## Full Configuration
+## Full configuration
+
+Every key of a configuration file, with its comment.
+
+<details>
+<summary>The complete config.yaml with every key</summary>
 
 ```yaml
 # Application type: TYPO3 | Symfony | Drupal | WordPress | Laravel
@@ -110,6 +117,8 @@ script:
   after:
   error:
 ```
+
+</details>
 
 ## Common Configurations
 

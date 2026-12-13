@@ -1,3 +1,5 @@
+[Contributing](../../CONTRIBUTING.md) › Release Guide
+
 # Release Guide
 
 How to release a new version of db-sync-tool.
@@ -11,6 +13,7 @@ Use the automated release script:
 ```
 
 The script handles all steps interactively:
+
 - Pre-flight checks (clean git state, correct branch, tag availability)
 - Version bump in `info.py` and `composer.json`
 - Changelog update (`[Unreleased]` → `[3.0.0] - 2024-01-20`)
@@ -27,6 +30,7 @@ The script handles all steps interactively:
 - GitHub CLI (`gh`) for automated releases (optional)
 
 Install prerequisites:
+
 ```bash
 pip install --upgrade setuptools wheel build twine
 brew install gh  # macOS
@@ -50,6 +54,7 @@ Update the version number according to [Semantic Versioning](https://semver.org/
 | `composer.json` | `"version"` |
 
 Example:
+
 ```python
 # db_sync_tool/info.py
 __version__ = "3.0.0"
@@ -66,6 +71,7 @@ python3 -m build
 ```
 
 This creates files in `dist/`:
+
 - `db_sync_tool_kmi-3.0.0.tar.gz` (source)
 - `db_sync_tool_kmi-3.0.0-py3-none-any.whl` (wheel)
 
@@ -90,22 +96,25 @@ git push origin v3.0.0
 ### 6. Create GitHub Release
 
 Using GitHub CLI:
+
 ```bash
 gh release create v3.0.0 --title "v3.0.0" --generate-notes dist/*
 ```
 
 Or with custom release notes:
+
 ```bash
 gh release create v3.0.0 --title "v3.0.0" --notes-file RELEASE_NOTES_v3.md dist/*
 ```
 
 Or manually:
+
 1. Go to [Releases](https://github.com/konradmichalik/db-sync-tool/releases)
-2. Click "Draft a new release"
-3. Select the tag you just created
-4. Add release notes
-5. Attach dist files
-6. Publish release
+1. Click "Draft a new release"
+1. Select the tag you just created
+1. Add release notes
+1. Attach dist files
+1. Publish release
 
 ## Verification
 
@@ -146,6 +155,7 @@ git push origin :refs/tags/v1.5.0
 ### Build Issues
 
 Clean previous builds:
+
 ```bash
 rm -rf build/ dist/ *.egg-info
 ```

@@ -5,6 +5,7 @@ export default defineConfig({
   description: 'Database synchronization tool for MySQL/MariaDB with automatic credential extraction',
 
   base: '/db-sync-tool/',
+  srcExclude: ['development/**'],
   rewrites: {
     'README.md': 'index.md'
   },
@@ -74,15 +75,6 @@ export default defineConfig({
           items: [
             { text: 'Sync Modes', link: '/reference/sync-modes' },
             { text: 'CLI Reference', link: '/reference/cli' }
-          ]
-        }
-      ],
-      '/development/': [
-        {
-          text: 'Development',
-          items: [
-            { text: 'Testing', link: '/development/testing' },
-            { text: 'Release Guide', link: '/development/release' }
           ]
         }
       ]

@@ -1,10 +1,18 @@
-# Quick Start
+# Usage
 
-This guide shows how to sync databases without using automatic credential detection from a framework.
+How to run a sync from the command line, a configuration file or predefined hosts; the framework guides cover credential extraction.
 
-## Command Line
+| Page | What's inside |
+|------|---------------|
+| [TYPO3](usage/typo3.md) | `LocalConfiguration.php`, `settings.php` and `.env` support, common ignore tables |
+| [Symfony](usage/symfony.md) | `.env` (>= 3.4) and `parameters.yml` (<= 2.8), complete example |
+| [WordPress](usage/wordpress.md) | `wp-config.php` format, complete example |
+| [Drupal](usage/drupal.md) | Credentials via `drush`, prerequisites, common ignore tables |
+| [Laravel](usage/laravel.md) | `.env` format, common ignore tables |
 
-Most sync features can be declared via command line arguments. Here's an example for [receiver mode](reference/sync-modes.md#receiver):
+## Sync with command-line arguments
+
+Most sync features can be declared via command line arguments, here without credential extraction from a framework. An example for [receiver mode](reference/sync-modes.md#receiver):
 
 ```bash
 db_sync_tool \
@@ -18,11 +26,11 @@ db_sync_tool \
     --target-db-password <TARGET_DB_PASSWORD>
 ```
 
-## Configuration File
+## Sync with a configuration file
 
-For reusability, create a configuration file with all sync details.
+For reusability, put all sync details into a configuration file.
 
-### Using YAML (Recommended)
+YAML is recommended:
 
 ```bash
 db_sync_tool -f config.yaml
@@ -46,7 +54,8 @@ origin:
     password: db_password
 ```
 
-### Using JSON
+<details>
+<summary>The same configuration as JSON</summary>
 
 ```bash
 db_sync_tool -f config.json
@@ -75,7 +84,9 @@ db_sync_tool -f config.json
 }
 ```
 
-## Auto-Discovery
+</details>
+
+## Sync with auto-discovery
 
 For faster workflows, use [auto-discovery configuration](configuration/auto-discovery.md):
 
@@ -85,7 +96,17 @@ For faster workflows, use [auto-discovery configuration](configuration/auto-disc
 db_sync_tool production local
 ```
 
-## Common Options
+## Enable shell completion
+
+db-sync-tool supports shell completion for bash, zsh, fish and PowerShell:
+
+```bash
+db_sync_tool --install-completion
+```
+
+Restart the shell; `db_sync_tool --config<TAB>` then completes to `--config-file`.
+
+## Common options
 
 | Option | Short | Description |
 |--------|-------|-------------|
@@ -95,9 +116,3 @@ db_sync_tool production local
 | `--yes` | `-y` | Skip confirmation prompts |
 
 See [CLI Reference](reference/cli.md) for all options.
-
-## Next Steps
-
-- [TYPO3 Guide](usage/typo3.md) - Sync TYPO3 databases
-- [Configuration](configuration.md) - Full configuration options
-- [Sync Modes](reference/sync-modes.md) - Learn about different sync modes
