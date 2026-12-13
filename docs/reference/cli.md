@@ -49,7 +49,7 @@ db_sync_tool [OPTIONS] [ORIGIN] [TARGET]
 | Option | Short | Description |
 |--------|-------|-------------|
 | `--import-file` | `-i` | Import database from a specific file dump |
-| `--dump-name` | `-dn` | Set a specific dump file name |
+| `--dump-name` | `-dn` | Set a specific dump file name (default `_[dbname]_[date]`) |
 | `--keep-dump` | `-kd` | Skip import and save dump in the given directory |
 | `--clear-database` | `-cd` | Drop all tables before importing |
 | `--tables` | `-ta` | Specific tables to export (e.g., `--tables=t1,t2`) |
@@ -343,25 +343,10 @@ db_sync_tool -f config.yaml -l /var/log/sync.log --json-log
 db_sync_tool -f config.yaml -vv
 ```
 
-## Shell Completion
-
-Install shell completion for your shell:
-
-```bash
-# Install
-db_sync_tool --install-completion
-
-# Show completion script
-db_sync_tool --show-completion
-```
-
-Supported shells: bash, zsh, fish, PowerShell
-
 ## Environment Variables
 
 | Variable | Description |
 |----------|-------------|
-| `DB_SYNC_TOOL_CONFIG` | Default config file path |
 | `SSH_AUTH_SOCK` | SSH agent socket for key-based auth |
 
 ## Exit Codes
@@ -369,7 +354,5 @@ Supported shells: bash, zsh, fish, PowerShell
 | Code | Description |
 |------|-------------|
 | 0 | Success |
-| 1 | General error |
-| 2 | Configuration error |
-| 3 | Connection error |
-| 4 | Database error |
+| 1 | The sync failed, the error is printed |
+| 2 | Invalid command line usage, e.g. an unknown option |

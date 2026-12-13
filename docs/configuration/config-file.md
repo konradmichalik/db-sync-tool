@@ -13,7 +13,8 @@ Every key of a configuration file, with its comment.
 
 ```yaml
 # Application type: TYPO3 | Symfony | Drupal | WordPress | Laravel
-# Not necessary if database credentials are provided manually
+# Not necessary if database credentials are provided manually;
+# if omitted, the type is detected from the file path
 type:
 
 # Database source system
@@ -24,7 +25,7 @@ origin:
   path:
   # Link to host definition (e.g., "@prod")
   link:
-  # SSH host (presence makes this a remote system)
+  # SSH host (presence makes this a remote system, no host = local)
   host:
   # SSH user
   user:

@@ -7,7 +7,7 @@ How to run a sync from the command line, a configuration file or predefined host
 | [TYPO3](usage/typo3.md) | `LocalConfiguration.php`, `settings.php` and `.env` support, common ignore tables |
 | [Symfony](usage/symfony.md) | `.env` (>= 3.4) and `parameters.yml` (<= 2.8), complete example |
 | [WordPress](usage/wordpress.md) | `wp-config.php` format, complete example |
-| [Drupal](usage/drupal.md) | Credentials via `drush`, prerequisites, common ignore tables |
+| [Drupal](usage/drupal.md) | Credentials from `settings.php`, with Drush as fallback, common ignore tables |
 | [Laravel](usage/laravel.md) | `.env` format, common ignore tables |
 
 ## Sync with command-line arguments
@@ -111,8 +111,8 @@ Restart the shell; `db_sync_tool --config<TAB>` then completes to `--config-file
 | Option | Short | Description |
 |--------|-------|-------------|
 | `--config-file` | `-f` | Path to configuration file |
-| `--verbose` | `-v` | Enable verbose output |
-| `--dry-run` | `-dr` | Test without making changes |
-| `--yes` | `-y` | Skip confirmation prompts |
+| `--verbose` | `-v` | Enable verbose output (`-v`) or debug output (`-vv`) |
+| `--dry-run` | `-dr` | Testing process without running database export, transfer or import |
+| `--yes` | `-y` | Skip user confirmation for database import |
 
 See [CLI Reference](reference/cli.md) for all options.

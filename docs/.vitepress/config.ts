@@ -52,7 +52,7 @@ export default defineConfig({
         link: '/configuration',
         items: [
           { text: 'Auto-discovery', link: '/configuration/auto-discovery' },
-          { text: 'Config file reference', link: '/configuration/config-file' },
+          { text: 'Configuration reference', link: '/configuration/config-file' },
           { text: 'Authentication', link: '/configuration/authentication' },
           { text: 'Advanced options', link: '/configuration/advanced' }
         ]

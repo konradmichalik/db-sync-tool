@@ -31,7 +31,6 @@ pip3 install --upgrade db-sync-tool-kmi
 
 **Key differences:**
 
-- Boolean flags now use `--flag` / `--no-flag` syntax
 - Shell completion is now built-in via `--install-completion`
 - Help output has a different format
 
@@ -70,15 +69,12 @@ sudo apt install rsync
 
 # Or explicitly use SFTP in your config
 # (add to config file)
-transfer:
-  method: sftp
+use_rsync: false
 ```
 
 ### SSH Host Key Verification Enabled
 
 **What changed:** SSH connections now verify host keys by default to prevent man-in-the-middle attacks. This is a security improvement but may cause connection failures if host keys are not in your `known_hosts` file.
-
-**Symptoms:** the connection fails because the server is not in `known_hosts`; Paramiko reports `Server '<host>' not found in known_hosts`.
 
 **Action required:**
 
@@ -187,9 +183,7 @@ db_sync_tool production local
 
 Searches for configs in:
 
-- `.db-sync-tool/`
-- `db-sync.yaml` / `db-sync.json`
-- `.db-sync.yaml` / `.db-sync.json`
+- `.db-sync-tool/` in the current directory and its parents
 
 See [Auto-Discovery](configuration/auto-discovery.md) for details.
 

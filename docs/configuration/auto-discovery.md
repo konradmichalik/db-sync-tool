@@ -148,12 +148,12 @@ When a protected host is used as a **target**, the tool will:
 When running without arguments and configs are available, the tool lists them, asks for a selection, shows a sync preview and asks `Continue? [y/n] (n)`.
 
 <details>
-<summary>Example output: two project configs, the second one selected</summary>
+<summary>Example output: two project configs, the second one selected (project path shortened)</summary>
 
 ```text
 ╭────────────────────────────────────────── db-sync-tool ──────────────────────────────────────────╮
 │ Project configs found:                                                                           │
-│ /private/tmp/claude-501/s/043284436562/scratchpad/dbsync-home/myproject/.db-sync-tool            │
+│ /home/user/myproject/.db-sync-tool                                                               │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 
   [1] staging      staging (staging.example.com) → local (local)

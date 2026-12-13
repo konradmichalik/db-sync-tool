@@ -20,8 +20,8 @@ pip install -e .
 ## Run linters
 
 ```bash
-pipx run ruff check db_sync_tool/
-pipx run ruff check db_sync_tool/ --fix
+pipx run ruff check .
+pipx run ruff check . --fix
 ```
 
 ## Run static code analysis
@@ -40,7 +40,7 @@ pipx run mypy db_sync_tool/
 
 ## Build the documentation
 
-The documentation in `docs/` is built with [VitePress](https://vitepress.dev/) and deployed to GitHub Pages on every push to `main`.
+The documentation in `docs/` is built with [VitePress](https://vitepress.dev/) and deployed to GitHub Pages when a push to `main` changes `docs/`, `package.json` or the deploy workflow.
 
 ```bash
 npm install
@@ -59,4 +59,4 @@ Pages follow the chapter catalog indexed in [docs/README.md](docs/README.md); th
 
 Create a branch from `main`, follow the existing code style and run linters and tests before you push. Commit with [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `test:`, `refactor:`). Update the matching page in [docs/](docs/README.md) in the same pull request when a change affects an option, a sync mode or a framework.
 
-GitHub Actions checks every pull request: unit and integration tests on Python 3.10 to 3.14, `ruff check`, `ruff format --check` and mypy. Questions go into an [issue](https://github.com/konradmichalik/db-sync-tool/issues).
+GitHub Actions checks every pull request: unit and integration tests on Python 3.10 to 3.14, `ruff check` and mypy; `ruff format --check` runs too but does not block. The documentation check runs `check-docs` and markdownlint over every Markdown file. Questions go into an [issue](https://github.com/konradmichalik/db-sync-tool/issues).

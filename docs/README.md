@@ -9,3 +9,5 @@ Everything about db-sync-tool beyond the README, one chapter per kind of questio
 | [Reference](reference.md) | Every CLI argument and option, and the sync modes |
 | [Migration](migration.md) | Upgrading to v3.0: breaking changes, new features, checklist |
 | [Background](background.md) | How a sync runs and which databases and frameworks are supported |
+
+Installation and requirements are in the [README](https://github.com/konradmichalik/db-sync-tool#-installation).
