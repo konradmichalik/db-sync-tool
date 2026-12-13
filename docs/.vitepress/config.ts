@@ -22,9 +22,9 @@ export default defineConfig({
     logo: '/logo.svg',
 
     nav: [
-      { text: 'Guide', link: '/background' },
+      { text: 'Usage', link: '/usage' },
       { text: 'Configuration', link: '/configuration' },
-      { text: 'Reference', link: '/reference/sync-modes' },
+      { text: 'Reference', link: '/reference' },
       {
         text: 'Links',
         items: [
@@ -35,50 +35,39 @@ export default defineConfig({
       }
     ],
 
-    sidebar: {
-      '/getting-started/': [
-        {
-          text: 'Getting Started',
-          items: [
-            { text: 'Introduction', link: '/background' },
-            { text: 'Installation', link: 'https://github.com/konradmichalik/db-sync-tool#-installation' },
-            { text: 'Quick Start', link: '/usage' },
-            { text: 'Upgrade to v3.0', link: '/migration' }
-          ]
-        },
-        {
-          text: 'Framework Guides',
-          items: [
-            { text: 'TYPO3', link: '/usage/typo3' },
-            { text: 'Symfony', link: '/usage/symfony' },
-            { text: 'WordPress', link: '/usage/wordpress' },
-            { text: 'Drupal', link: '/usage/drupal' },
-            { text: 'Laravel', link: '/usage/laravel' }
-          ]
-        }
-      ],
-      '/configuration/': [
-        {
-          text: 'Configuration',
-          items: [
-            { text: 'Overview', link: '/configuration' },
-            { text: 'Auto-Discovery', link: '/configuration/auto-discovery' },
-            { text: 'Config File Reference', link: '/configuration/config-file' },
-            { text: 'Authentication', link: '/configuration/authentication' },
-            { text: 'Advanced Options', link: '/configuration/advanced' }
-          ]
-        }
-      ],
-      '/reference/': [
-        {
-          text: 'Reference',
-          items: [
-            { text: 'Sync Modes', link: '/reference/sync-modes' },
-            { text: 'CLI Reference', link: '/reference/cli' }
-          ]
-        }
-      ]
-    },
+    sidebar: [
+      {
+        text: 'Usage',
+        link: '/usage',
+        items: [
+          { text: 'TYPO3', link: '/usage/typo3' },
+          { text: 'Symfony', link: '/usage/symfony' },
+          { text: 'WordPress', link: '/usage/wordpress' },
+          { text: 'Drupal', link: '/usage/drupal' },
+          { text: 'Laravel', link: '/usage/laravel' }
+        ]
+      },
+      {
+        text: 'Configuration',
+        link: '/configuration',
+        items: [
+          { text: 'Auto-discovery', link: '/configuration/auto-discovery' },
+          { text: 'Config file reference', link: '/configuration/config-file' },
+          { text: 'Authentication', link: '/configuration/authentication' },
+          { text: 'Advanced options', link: '/configuration/advanced' }
+        ]
+      },
+      {
+        text: 'Reference',
+        link: '/reference',
+        items: [
+          { text: 'CLI reference', link: '/reference/cli' },
+          { text: 'Sync modes', link: '/reference/sync-modes' }
+        ]
+      },
+      { text: 'Migration', link: '/migration' },
+      { text: 'Background', link: '/background' }
+    ],
 
     socialLinks: [
       { icon: 'github', link: 'https://github.com/konradmichalik/db-sync-tool' }

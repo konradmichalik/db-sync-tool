@@ -4,7 +4,7 @@ This guide covers migrating from db-sync-tool v2.x to v3.0. Version 3.0 includes
 
 ## Breaking Changes
 
-### 1. Python 3.10+ Required
+### Python 3.10+ Required
 
 **What changed:** Support for Python < 3.10 has been removed.
 
@@ -25,7 +25,7 @@ sudo apt update && sudo apt install python3.12
 pip3 install --upgrade db-sync-tool-kmi
 ```
 
-### 2. Typer CLI (argparse removed)
+### Typer CLI (argparse removed)
 
 **What changed:** The CLI now uses [Typer](https://typer.tiangolo.com/) instead of argparse. Most commands remain compatible, but there are subtle differences.
 
@@ -47,7 +47,7 @@ db_sync_tool --install-completion
 
 Most existing scripts should continue to work without changes.
 
-### 3. rsync is Default Transfer Method
+### rsync is Default Transfer Method
 
 **What changed:** rsync is now the default transfer method instead of SFTP, providing 5-10x faster transfers.
 
@@ -74,7 +74,7 @@ transfer:
   method: sftp
 ```
 
-### 4. SSH Host Key Verification Enabled
+### SSH Host Key Verification Enabled
 
 **What changed:** SSH connections now verify host keys by default to prevent man-in-the-middle attacks. This is a security improvement but may cause connection failures if host keys are not in your `known_hosts` file.
 
@@ -205,7 +205,7 @@ See [Auto-Discovery](configuration/auto-discovery.md) for details.
 
 ### "Host key verification failed"
 
-See [SSH Host Key Verification](#_4-ssh-host-key-verification-enabled) above.
+See [SSH Host Key Verification](#ssh-host-key-verification-enabled) above.
 
 ### "rsync: command not found"
 
@@ -213,7 +213,7 @@ Install rsync or let it fall back to SFTP automatically.
 
 ### "Python version not supported"
 
-Upgrade to Python 3.10+. See [Python 3.10+ Required](#_1-python-3-10-required).
+Upgrade to Python 3.10+. See [Breaking changes](#breaking-changes).
 
 ### Deprecation Warnings
 
