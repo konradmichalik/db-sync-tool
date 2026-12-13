@@ -10,6 +10,20 @@ export default defineConfig({
     'README.md': 'index.md'
   },
 
+  markdown: {
+    // `rewrites` does not apply to links, so README.md links would point at a page that is never built.
+    config(md) {
+      const linkOpen = md.renderer.rules.link_open!
+      md.renderer.rules.link_open = (tokens, idx, options, env, self) => {
+        const href = tokens[idx].attrGet('href')
+        if (href && !/^[a-z]+:/i.test(href) && /(^|\/)README\.md(#|$)/.test(href)) {
+          tokens[idx].attrSet('href', href.replace(/README\.md/, 'index.md'))
+        }
+        return linkOpen(tokens, idx, options, env, self)
+      }
+    },
+  },
+
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/db-sync-tool/logo.svg' }],
     ['meta', { name: 'theme-color', content: '#3eaf7c' }],
