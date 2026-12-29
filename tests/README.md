@@ -3,18 +3,23 @@
 ## Quick Start
 
 ### Unit Tests (no Docker required)
+
 ```bash
 ./tests/run-unit-tests.sh
 ```
+
 Fast (~0.04s), tests security-critical functions in isolation.
 
 ### Integration Tests (Docker required)
+
 ```bash
 ./tests/run-integration-tests.sh
 ```
+
 Full end-to-end tests with Docker containers.
 
 ### Options
+
 ```bash
 # Unit tests
 ./tests/run-unit-tests.sh -v                      # verbose
@@ -29,7 +34,7 @@ Full end-to-end tests with Docker containers.
 
 ## Structure
 
-```
+```text
 tests/
 ├── unit/                    # Unit tests (no Docker)
 │   ├── conftest.py
@@ -62,6 +67,7 @@ tests/
 | `test_config.py` | 33 | Configuration dataclasses |
 
 **Covered modules (98% coverage):**
+
 - `utility/security.py` - Command/SQL injection prevention, credential masking
 - `utility/pure.py` - Version parsing, path handling, string utilities
 - `utility/config.py` - Typed configuration dataclasses
@@ -78,7 +84,7 @@ tests/
 
 ## Docker Architecture
 
-```
+```text
 www1 (db1) ←─SSH─→ www2 (db2)
                ↑
              proxy
@@ -91,6 +97,7 @@ www1 (db1) ←─SSH─→ www2 (db2)
 ## CI/CD
 
 GitHub Actions runs:
+
 - **Unit tests**: Python 3.10, 3.11, 3.12, 3.13 with coverage (fast, parallel)
 - **Integration tests**: Python 3.10-3.13 with Docker (full E2E)
 - **Lint**: ruff check and format

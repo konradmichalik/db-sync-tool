@@ -1,3 +1,5 @@
+[Contributing](../../CONTRIBUTING.md) › Testing
+
 # Testing
 
 db-sync-tool has comprehensive unit and integration tests.

@@ -1,14 +1,16 @@
+[Docs](../README.md) › [Usage](../usage.md) › Laravel
+
 # Laravel
 
 db-sync-tool can automatically detect database credentials from [Laravel](https://laravel.com/) applications (>= v4.0).
 
-## Configuration File
+## Where the credentials come from
 
 The tool parses the `.env` file which contains the database credentials.
 
 ## Command Line
 
-Example for [receiver mode](/reference/sync-modes#receiver):
+Example for [receiver mode](../reference/sync-modes.md#receiver):
 
 ```bash
 db_sync_tool \
@@ -74,8 +76,3 @@ ignore_table:
   - cache
   - cache_locks
 ```
-
-## Next Steps
-
-- [Configuration Reference](/configuration/reference) - All configuration options
-- [Sync Modes](/reference/sync-modes) - Different synchronization modes

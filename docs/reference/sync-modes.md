@@ -1,3 +1,5 @@
+[Docs](../README.md) › [Reference](../reference.md) › Sync Modes
+
 # Sync Modes
 
 db-sync-tool supports different synchronization modes depending on the origin (source) and target (destination) configuration. The mode is automatically determined based on the presence of `host` entries.
@@ -16,13 +18,13 @@ db-sync-tool supports different synchronization modes depending on the origin (s
 | [Sync Local](#sync-local) | Local | Local | Sync between local databases |
 | [Sync Remote](#sync-remote) | Remote | Remote | Sync within same remote system |
 
-## Receiver {#receiver}
+## Receiver
 
 Get a database dump from a remote system (origin) to your local system (target).
 
 **This is the default and most common mode.**
 
-![Sync mode receiver](/images/sm-receiver.png)
+![Sync mode receiver](../images/sm-receiver.png)
 
 ### Configuration
 
@@ -38,14 +40,15 @@ target:
 ```
 
 ### Use Cases
+
 - Pulling production data to local development
 - Creating local backups of remote databases
 
-## Sender {#sender}
+## Sender
 
 Send a database dump from your local system (origin) to a remote system (target).
 
-![Sync mode sender](/images/sm-sender.png)
+![Sync mode sender](../images/sm-sender.png)
 
 ### Configuration
 
@@ -61,6 +64,7 @@ target:
 ```
 
 ### Use Cases
+
 - Pushing local data to staging
 - Deploying database changes to test environments
 
@@ -68,11 +72,11 @@ target:
 Be careful when sending to remote systems. Consider using `protect: true` on production hosts.
 :::
 
-## Proxy {#proxy}
+## Proxy
 
 Transfer a database between two remote systems using your local machine as a proxy.
 
-![Sync mode proxy](/images/sm-proxy.png)
+![Sync mode proxy](../images/sm-proxy.png)
 
 This mode is useful when origin and target cannot connect directly (e.g., due to security restrictions).
 
@@ -92,21 +96,23 @@ target:
 ```
 
 ### Flow
+
 1. Dump created on origin
-2. Transferred to local machine
-3. Transferred to target
-4. Imported on target
+1. Transferred to local machine
+1. Transferred to target
+1. Imported on target
 
 ### Use Cases
+
 - Syncing between isolated environments
 - Cross-datacenter transfers
 - Environments without direct network access
 
-## Dump Local {#dump-local}
+## Dump Local
 
 Create a database dump on your local system without transfer or import.
 
-![Sync mode dump local](/images/sm-dump-local.png)
+![Sync mode dump local](../images/sm-dump-local.png)
 
 ### Configuration
 
@@ -119,14 +125,15 @@ origin:
 ```
 
 ### Use Cases
+
 - Local database backups
 - Creating snapshots before risky operations
 
-## Dump Remote {#dump-remote}
+## Dump Remote
 
 Create a database dump on a remote system without transfer or import.
 
-![Sync mode dump remote](/images/sm-dump-remote.png)
+![Sync mode dump remote](../images/sm-dump-remote.png)
 
 ### Configuration
 
@@ -145,10 +152,11 @@ target:
 ```
 
 ### Use Cases
+
 - Remote backup creation
 - Scheduled backup systems
 
-## Import Local {#import-local}
+## Import Local
 
 Import an existing dump file to a local database.
 
@@ -166,10 +174,11 @@ db_sync_tool -f config.yaml -i /path/to/dump.sql
 ```
 
 ### Use Cases
+
 - Restoring from backup
 - Importing shared database dumps
 
-## Import Remote {#import-remote}
+## Import Remote
 
 Import an existing dump file to a remote database.
 
@@ -189,14 +198,15 @@ db_sync_tool -f config.yaml -i /remote/path/to/dump.sql
 ```
 
 ### Use Cases
+
 - Restoring remote systems from backup
 - Deploying database snapshots
 
-## Sync Local {#sync-local}
+## Sync Local
 
 Sync a database between two different local paths/databases.
 
-![Sync mode sync local](/images/sm-sync-local.png)
+![Sync mode sync local](../images/sm-sync-local.png)
 
 ### Configuration
 
@@ -210,14 +220,15 @@ target:
 ```
 
 ### Use Cases
+
 - Syncing between local projects
 - Testing database migrations locally
 
-## Sync Remote {#sync-remote}
+## Sync Remote
 
 Sync a database between two paths on the same remote system.
 
-![Sync mode sync remote](/images/sm-sync-remote.png)
+![Sync mode sync remote](../images/sm-sync-remote.png)
 
 ### Configuration
 
@@ -235,5 +246,6 @@ target:
 ```
 
 ### Use Cases
+
 - Copying production to staging on same server
 - Testing environment refresh

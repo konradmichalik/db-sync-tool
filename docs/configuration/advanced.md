@@ -1,3 +1,5 @@
+[Docs](../README.md) › [Configuration](../configuration.md) › Advanced Options
+
 # Advanced Options
 
 Advanced configuration options for scripts, logging, cleanup, and more.
@@ -56,9 +58,11 @@ log_file: /var/log/db-sync-tool.log
 
 ::: tip
 By default, only a summary is logged. Use `-v` for detailed logging:
+
 ```bash
 db_sync_tool -f config.yaml -v
 ```
+
 :::
 
 ## Dump Directory
@@ -176,6 +180,7 @@ origin:
 ```
 
 The `private` entry is the internal IP address of the jump host, which can be found with:
+
 ```bash
 hostname -I
 # or

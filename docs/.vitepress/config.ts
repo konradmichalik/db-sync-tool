@@ -5,6 +5,24 @@ export default defineConfig({
   description: 'Database synchronization tool for MySQL/MariaDB with automatic credential extraction',
 
   base: '/db-sync-tool/',
+  srcExclude: ['development/**'],
+  rewrites: {
+    'README.md': 'index.md'
+  },
+
+  markdown: {
+    // `rewrites` does not apply to links, so README.md links would point at a page that is never built.
+    config(md) {
+      const linkOpen = md.renderer.rules.link_open!
+      md.renderer.rules.link_open = (tokens, idx, options, env, self) => {
+        const href = tokens[idx].attrGet('href')
+        if (href && !/^[a-z]+:/i.test(href) && /(^|\/)README\.md(#|$)/.test(href)) {
+          tokens[idx].attrSet('href', href.replace(/README\.md/, 'index.md'))
+        }
+        return linkOpen(tokens, idx, options, env, self)
+      }
+    },
+  },
 
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/db-sync-tool/logo.svg' }],
@@ -18,9 +36,9 @@ export default defineConfig({
     logo: '/logo.svg',
 
     nav: [
-      { text: 'Guide', link: '/getting-started/' },
-      { text: 'Configuration', link: '/configuration/' },
-      { text: 'Reference', link: '/reference/sync-modes' },
+      { text: 'Usage', link: '/usage' },
+      { text: 'Configuration', link: '/configuration' },
+      { text: 'Reference', link: '/reference' },
       {
         text: 'Links',
         items: [
@@ -31,59 +49,39 @@ export default defineConfig({
       }
     ],
 
-    sidebar: {
-      '/getting-started/': [
-        {
-          text: 'Getting Started',
-          items: [
-            { text: 'Introduction', link: '/getting-started/' },
-            { text: 'Installation', link: '/getting-started/installation' },
-            { text: 'Quick Start', link: '/getting-started/quickstart' },
-            { text: 'Upgrade to v3.0', link: '/getting-started/upgrade-v3' }
-          ]
-        },
-        {
-          text: 'Framework Guides',
-          items: [
-            { text: 'TYPO3', link: '/getting-started/typo3' },
-            { text: 'Symfony', link: '/getting-started/symfony' },
-            { text: 'WordPress', link: '/getting-started/wordpress' },
-            { text: 'Drupal', link: '/getting-started/drupal' },
-            { text: 'Laravel', link: '/getting-started/laravel' }
-          ]
-        }
-      ],
-      '/configuration/': [
-        {
-          text: 'Configuration',
-          items: [
-            { text: 'Overview', link: '/configuration/' },
-            { text: 'Auto-Discovery', link: '/configuration/auto-discovery' },
-            { text: 'Config File Reference', link: '/configuration/reference' },
-            { text: 'Authentication', link: '/configuration/authentication' },
-            { text: 'Advanced Options', link: '/configuration/advanced' }
-          ]
-        }
-      ],
-      '/reference/': [
-        {
-          text: 'Reference',
-          items: [
-            { text: 'Sync Modes', link: '/reference/sync-modes' },
-            { text: 'CLI Reference', link: '/reference/cli' }
-          ]
-        }
-      ],
-      '/development/': [
-        {
-          text: 'Development',
-          items: [
-            { text: 'Testing', link: '/development/testing' },
-            { text: 'Release Guide', link: '/development/release' }
-          ]
-        }
-      ]
-    },
+    sidebar: [
+      {
+        text: 'Usage',
+        link: '/usage',
+        items: [
+          { text: 'TYPO3', link: '/usage/typo3' },
+          { text: 'Symfony', link: '/usage/symfony' },
+          { text: 'WordPress', link: '/usage/wordpress' },
+          { text: 'Drupal', link: '/usage/drupal' },
+          { text: 'Laravel', link: '/usage/laravel' }
+        ]
+      },
+      {
+        text: 'Configuration',
+        link: '/configuration',
+        items: [
+          { text: 'Auto-discovery', link: '/configuration/auto-discovery' },
+          { text: 'Configuration reference', link: '/configuration/config-file' },
+          { text: 'Authentication', link: '/configuration/authentication' },
+          { text: 'Advanced options', link: '/configuration/advanced' }
+        ]
+      },
+      {
+        text: 'Reference',
+        link: '/reference',
+        items: [
+          { text: 'CLI reference', link: '/reference/cli' },
+          { text: 'Sync modes', link: '/reference/sync-modes' }
+        ]
+      },
+      { text: 'Migration', link: '/migration' },
+      { text: 'Background', link: '/background' }
+    ],
 
     socialLinks: [
       { icon: 'github', link: 'https://github.com/konradmichalik/db-sync-tool' }
